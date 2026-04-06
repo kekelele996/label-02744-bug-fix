@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# 前端
+frontend-user/node_modules/
+frontend-user/dist/
+*.log
+npm-debug.log*
+
+# 环境与 IDE
+.env
+.env.local
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# 项目本地数据（可选：音乐与歌词目录若在仓库内可忽略）
+# music/
+# lyrics/
+
+# 测试与覆盖
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/

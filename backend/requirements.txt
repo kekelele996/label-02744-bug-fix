@@ -1,0 +1,18 @@
+# Python 依赖 - 锁定具体版本确保环境一致性
+# Flask Web 框架
+flask==3.0.2
+werkzeug==3.0.1
+
+# HTTP 请求库（用于歌词/封面下载）
+requests==2.31.0
+urllib3==2.2.0
+certifi==2024.2.2
+charset-normalizer==3.3.2
+idna==3.6
+
+# 测试依赖
+pytest==8.0.2
+pytest-cov==4.1.0
+
+# 代码质量
+flake8==7.0.0

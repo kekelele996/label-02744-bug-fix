@@ -1,0 +1,81 @@
+# 本地音乐 LRC 播放器 - Docker 配置
+# 启动：docker compose up
+# 访问：http://localhost:3000 (前端) | http://localhost:5001 (API)
+
+services:
+  # ========== 后端服务 ==========
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: lrc-player-backend
+    ports:
+      - "5001:5000"
+    environment:
+      - MUSIC_DIR=/data/music
+      - LRC_DIR=/data/lyrics
+      - COVER_DIR=/data/covers
+      - PORT=5000
+      - FLASK_DEBUG=false
+    volumes:
+      - ./data/music:/data/music:ro    # 音乐目录（只读）
+      - ./data/lyrics:/data/lyrics     # 歌词目录（读写）
+      - ./data/covers:/data/covers     # 封面目录（读写）
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/api/tracks', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '1.0'
+        reservations:
+          memory: 128M
+          cpus: '0.25'
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ========== 前端服务 ==========
+  frontend-user:
+    build:
+      context: ./frontend-user
+      dockerfile: Dockerfile
+    container_name: lrc-player-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:80/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: '0.5'
+        reservations:
+          memory: 32M
+          cpus: '0.1'
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+# 网络配置
+networks:
+  default:
+    name: lrc-player-network
+    driver: bridge

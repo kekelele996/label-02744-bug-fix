@@ -1,0 +1,997 @@
+/**
+ * LRC 播放器样式表
+ * 主题：深色玻璃拟态设计
+ * 版本：1.0
+ */
+
+/* ========== 基础与复位 ========== */
+*, *::before, *::after { box-sizing: border-box; }
+body { 
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif; 
+  -webkit-font-smoothing: antialiased; 
+  -moz-osx-font-smoothing: grayscale; 
+  margin: 0; 
+}
+
+/* ========== 布局工具类 ========== */
+.h-screen { height: 100vh; }
+.h-full { height: 100%; }
+.w-full { width: 100%; }
+.min-h-0 { min-height: 0; }
+.min-w-0 { min-width: 0; }
+.max-h-full { max-height: 100%; }
+.flex { display: flex; }
+.flex-1 { flex: 1 1 0%; }
+.flex-row { flex-direction: row; }
+.flex-col { flex-direction: column; }
+.flex-shrink-0 { flex-shrink: 0; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-start { justify-content: flex-start; }
+.justify-end { justify-content: flex-end; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.gap-5 { gap: 1.25rem; }
+.space-y-0\.5 > * + * { margin-top: 0.125rem; }
+.space-y-1 > * + * { margin-top: 0.25rem; }
+.space-y-2 > * + * { margin-top: 0.5rem; }
+.gap-1 { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.overflow-hidden { overflow: hidden; }
+.overflow-y-auto { overflow-y: auto; }
+.overflow-x-hidden { overflow-x: hidden; }
+.relative { position: relative; }
+.fixed { position: fixed; }
+.absolute { position: absolute; }
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.z-0 { z-index: 0; }
+.z-10 { z-index: 10; }
+.z-50 { z-index: 50; }
+.hidden { display: none !important; }
+.pointer-events-none { pointer-events: none; }
+.cursor-pointer { cursor: pointer; }
+.object-cover { object-fit: cover; }
+
+/* ========== 尺寸工具类 ========== */
+.w-10 { width: 2.5rem; }
+.h-10 { height: 2.5rem; }
+.w-12 { width: 3rem; }
+.h-12 { height: 3rem; }
+.w-14 { width: 3.5rem; }
+.w-28 { width: 7rem; }
+.h-2\.5 { height: 0.625rem; }
+.w-\[520px\] { width: 520px; }
+.h-\[520px\] { height: 520px; }
+.max-w-\[320px\] { max-width: 320px; }
+.max-w-\[440px\] { max-width: 440px; }
+.max-w-full { max-width: 100%; }
+.max-w-lg { max-width: 32rem; }
+.max-h-\[80vh\] { max-height: 80vh; }
+
+/* ========== 间距工具类 ========== */
+.p-4 { padding: 1rem; }
+.p-5 { padding: 1.25rem; }
+.p-7 { padding: 1.75rem; }
+.p-8 { padding: 2rem; }
+.px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.w-3\.5 { width: 0.875rem; }
+.h-3\.5 { height: 0.875rem; }
+.pr-1 { padding-right: 0.25rem; }
+.pl-0\.5 { padding-left: 0.125rem; }
+.p-1\.5 { padding: 0.375rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-5 { margin-top: 1.25rem; }
+.mt-6 { margin-top: 1.5rem; }
+.mt-7 { margin-top: 1.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+
+/* ========== 字体与排版 ========== */
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-8xl { font-size: 6rem; line-height: 1; }
+.text-\[15px\] { font-size: 15px; }
+.text-\[10px\] { font-size: 10px; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.font-medium { font-weight: 500; }
+.tracking-wide { letter-spacing: 0.025em; }
+.tracking-tight { letter-spacing: -0.025em; }
+.uppercase { text-transform: uppercase; }
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.leading-none { line-height: 1; }
+.leading-relaxed { line-height: 1.625; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* ========== 颜色工具类 ========== */
+.text-slate-100 { color: #f1f5f9; }
+.text-slate-200 { color: #e2e8f0; }
+.text-slate-300 { color: #cbd5e1; }
+.text-slate-400 { color: #94a3b8; }
+.text-slate-500 { color: #64748b; }
+.text-white { color: #fff; }
+.text-white\/40 { color: rgba(255,255,255,0.4); }
+.text-white\/50 { color: rgba(255,255,255,0.5); }
+.text-white\/60 { color: rgba(255,255,255,0.6); }
+.text-white\/70 { color: rgba(255,255,255,0.7); }
+.text-white\/80 { color: rgba(255,255,255,0.8); }
+.text-violet-100 { color: #ede9fe; }
+.text-violet-500 { color: #8b5cf6; }
+.text-violet-600 { color: #7c3aed; }
+.text-rose-400 { color: #fb7185; }
+.text-rose-500 { color: #f43f5e; }
+.text-emerald-400 { color: #34d399; }
+.bg-transparent { background-color: transparent; }
+.bg-white\/8 { background-color: rgba(255,255,255,0.08); }
+.bg-white\/10 { background-color: rgba(255,255,255,0.1); }
+.bg-white\/15 { background-color: rgba(255,255,255,0.15); }
+.bg-slate-800\/60 { background-color: rgba(30,41,59,0.6); }
+.bg-black\/60 { background-color: rgba(0,0,0,0.6); }
+.bg-slate-600\/50 { background-color: rgba(71,85,105,0.5); }
+.bg-violet-500\/20 { background-color: rgba(139,92,246,0.2); }
+.border-white\/8 { border-color: rgba(255,255,255,0.08); }
+.border-white\/10 { border-color: rgba(255,255,255,0.1); }
+.border-white\/30 { border-color: rgba(255,255,255,0.3); }
+.border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+.border-t { border-top-width: 1px; border-top-style: solid; }
+.border-slate-500 { border-color: #64748b; }
+.rounded { border-radius: 0.25rem; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.rounded-full { border-radius: 9999px; }
+.bg-gradient-to-r.from-violet-500.to-indigo-500\/90 { 
+  background-image: linear-gradient(to right, #8b5cf6, rgba(99,102,241,0.9)); 
+}
+.shadow-lg { 
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1); 
+}
+.shadow-violet-500\/20 { 
+  box-shadow: 0 10px 15px -3px rgba(139,92,246,0.2), 0 4px 6px -4px rgba(139,92,246,0.15); 
+}
+.backdrop-blur-sm { 
+  backdrop-filter: blur(4px); 
+  -webkit-backdrop-filter: blur(4px); 
+}
+.transition-opacity { 
+  transition-property: opacity; 
+  transition-duration: 150ms; 
+  transition-timing-function: cubic-bezier(0.4,0,0.2,1); 
+}
+.accent-violet-500 { accent-color: #8b5cf6; }
+.accent-white\/80 { accent-color: rgba(255,255,255,0.8); }
+.transition-all { transition: all 0.2s ease; }
+
+/* ========== Hover 状态 ========== */
+.hover\:bg-white\/15:hover { background-color: rgba(255,255,255,0.15); }
+.hover\:bg-white\/10:hover { background-color: rgba(255,255,255,0.1); }
+.hover\:text-slate-200:hover { color: #e2e8f0; }
+.hover\:text-slate-100:hover { color: #f1f5f9; }
+.hover\:text-rose-400:hover { color: #fb7185; }
+.hover\:text-white:hover { color: #fff; }
+.hover\:from-violet-500:hover,
+.hover\:to-indigo-500:hover { 
+  background-image: linear-gradient(to right, #8b5cf6, rgba(99,102,241,0.9)); 
+}
+.hover\:opacity-90:hover { opacity: 0.9; }
+
+/* ========== 页面背景 ========== */
+.page-bg {
+  background: linear-gradient(160deg, #2a2a2a 0%, #3d3d3d 25%, #4a4a4a 50%, #3d3d3d 75%, #2a2a2a 100%);
+}
+.page-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* 封面模糊背景层 */
+.bg-blur-cover {
+  background-size: cover;
+  background-position: center;
+  filter: blur(80px) brightness(0.45) saturate(1.2);
+  -webkit-filter: blur(80px) brightness(0.45) saturate(1.2);
+  transform: scale(1.3);
+  opacity: 1;
+}
+
+/* 背景叠加层：暗角效果 */
+.bg-blur-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.3) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ========== 面板样式 ========== */
+.panel-right { 
+  flex: 1; 
+  min-width: 0; 
+  position: relative; 
+}
+
+/* 歌曲列表面板：透明背景 */
+.glass-panel {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+}
+
+.glass-main {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+}
+
+/* ========== 模态框样式 ========== */
+.modal-panel {
+  background: linear-gradient(165deg, rgba(35, 35, 45, 0.95) 0%, rgba(25, 25, 35, 0.92) 100%);
+  backdrop-filter: blur(32px) saturate(1.2);
+  -webkit-backdrop-filter: blur(32px) saturate(1.2);
+  border-radius: 20px;
+  box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.65), 
+              0 0 0 1px rgba(255, 255, 255, 0.08), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modal-close-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  line-height: 1;
+  padding: 0;
+}
+
+.modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.9);
+  transform: scale(1.05);
+}
+
+.modal-btn-cancel {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.modal-btn-confirm {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 240, 245, 0.9) 100%);
+  border: none;
+  border-radius: 12px;
+  color: #1a1a2e;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.modal-btn-confirm:hover {
+  background: linear-gradient(135deg, #fff 0%, #f5f5f8 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.modal-btn-confirm:active {
+  transform: translateY(0);
+}
+
+.modal-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.modal-list-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.modal-list-item .item-name {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.modal-list-item .item-file {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+  margin-left: auto;
+}
+
+/* ========== 下载进度样式 ========== */
+.download-list-container {
+  max-height: 160px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+}
+
+/* 下载位置信息 */
+.download-location-info {
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.download-location-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.download-location-path {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', Consolas, monospace;
+  margin-bottom: 8px;
+  word-break: break-all;
+}
+
+.download-location-tip {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.5;
+}
+
+.download-progress-area {
+  margin-top: 20px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.download-progress-area.hidden {
+  display: none;
+}
+
+.download-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.download-status {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.download-progress-count {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.download-progress-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.download-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #8b5cf6, #a78bfa);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* 按钮 loading 动画 */
+.btn-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.modal-btn-confirm:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.modal-btn-cancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ========== 主内容区布局 ========== */
+#right-player-area {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+  flex: 1;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  height: 100%;
+  padding: 30px 40px 40px;
+}
+
+/* 歌曲列表区域 */
+.track-list-column {
+  width: 288px;
+  min-width: 256px;
+  max-width: 320px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 700px;
+  padding-right: 30px;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+
+/* 播放器+歌词容器 */
+.player-lyrics-container {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 120px;
+  min-width: 0;
+  height: 100%;
+  padding: 0 40px;
+}
+
+/* 歌词区 */
+.lyrics-column {
+  min-width: 300px;
+  width: 360px;
+  max-width: 400px;
+  box-sizing: border-box !important;
+  flex-shrink: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+  overflow: hidden;
+  align-self: center;
+  height: 820px;
+}
+
+.cover-wrap {
+  border-radius: 18px;
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.sr-only { 
+  position: absolute; 
+  width: 1px; 
+  height: 1px; 
+  padding: 0; 
+  margin: -1px; 
+  overflow: hidden; 
+  clip: rect(0,0,0,0); 
+  white-space: nowrap; 
+  border: 0; 
+}
+
+/* ========== 播放器样式 ========== */
+.player-panel {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  min-width: 580px;
+  max-width: 580px;
+  width: 580px;
+  align-self: center;
+  flex-shrink: 0;
+  height: auto;
+}
+
+.player-cover-wrap {
+  width: 580px;
+  height: 580px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin: 0 auto 28px;
+  background: rgba(0,0,0,0.15);
+  position: relative;
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.4);
+}
+
+.player-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.player-cover-img.hidden { display: none !important; }
+
+.player-cover-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  color: rgba(255,255,255,0.2);
+  line-height: 1;
+}
+
+.player-cover-placeholder.hidden { display: none !important; }
+
+.player-panel-head { 
+  margin-bottom: 40px; 
+  max-width: 580px; 
+}
+
+.player-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 14px 0;
+  line-height: 1.3;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.player-meta {
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.65);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* 喜欢按钮 */
+.btn-icon-like {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.8);
+  font-size: 1.25rem;
+  cursor: pointer;
+  line-height: 1;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.btn-icon-like:hover { color: #fda4af; }
+.btn-icon-like.text-rose-500 { color: #f43f5e; }
+
+/* ========== 进度条 ========== */
+.player-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  max-width: 580px;
+  height: 20px;
+}
+
+.player-time {
+  font-size: 0.8125rem;
+  color: rgba(255,255,255,0.8);
+  min-width: 2.75rem;
+  line-height: 1;
+}
+
+.player-progress {
+  flex: 1;
+  height: 14px;
+  -webkit-appearance: none;
+  appearance: none;
+  --progress: 0;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+
+.player-progress::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, 
+    #fff 0%, 
+    #fff var(--progress, 0%), 
+    rgba(255,255,255,0.3) var(--progress, 0%), 
+    rgba(255,255,255,0.3) 100%);
+}
+
+.player-progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  transition: transform 0.15s ease;
+  margin-top: -5px;
+}
+
+.player-progress::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.player-progress::-moz-range-track {
+  height: 4px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 2px;
+}
+
+.player-progress::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.player-progress::-moz-range-progress {
+  background: #fff;
+  height: 4px;
+  border-radius: 2px;
+}
+
+/* ========== 播放控制按钮 ========== */
+.player-controls {
+  max-width: 580px;
+}
+
+.player-controls .btn-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.85);
+  font-size: 1.25rem;
+  cursor: pointer;
+  line-height: 1;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  padding: 0;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.player-controls .btn-icon:hover {
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.player-controls .btn-icon-play {
+  font-size: 2rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  color: #fff;
+}
+
+.player-controls .btn-icon.text-violet-600 { color: #a78bfa; }
+
+/* ========== 歌词样式 ========== */
+#lyric-lines { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 18px; 
+}
+
+.lyric-line {
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.3s ease, font-weight 0.3s ease, font-size 0.3s ease, text-shadow 0.3s ease;
+  font-size: 1.25rem;
+  letter-spacing: 0.03em;
+  line-height: 1.8;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lyric-line:hover {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.lyric-line.active {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.35rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.scroll-smooth-lyric { 
+  scroll-behavior: smooth; 
+}
+
+#lyric-scroll {
+  box-sizing: border-box;
+  padding-top: 0 !important;
+  padding-bottom: 50% !important;
+  padding-left: 0;
+  padding-right: 16px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  height: 100%;
+}
+
+#lyric-scroll::-webkit-scrollbar { display: none; }
+
+#lyric-placeholder { 
+  color: rgba(255, 255, 255, 0.45) !important; 
+  font-size: 1rem; 
+}
+
+/* ========== 音频元素隐藏 ========== */
+audio { 
+  position: absolute; 
+  left: -9999px; 
+  width: 1px; 
+  height: 1px; 
+  opacity: 0; 
+  pointer-events: none; 
+}
+
+/* ========== 进度条输入 ========== */
+input[type="range"].progress-bar { 
+  -webkit-appearance: none; 
+  appearance: none; 
+  height: 10px; 
+  border-radius: 5px; 
+  background: rgba(51, 65, 85, 0.5); 
+}
+
+input[type="range"].progress-bar::-webkit-slider-thumb { 
+  -webkit-appearance: none; 
+  width: 18px; 
+  height: 18px; 
+  border-radius: 50%; 
+  background: linear-gradient(145deg, #c4b5fd, #818cf8); 
+  cursor: pointer; 
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.8), 0 2px 8px rgba(139, 92, 246, 0.4); 
+  transition: box-shadow 0.2s ease, transform 0.2s ease; 
+}
+
+input[type="range"].progress-bar::-webkit-slider-thumb:hover { 
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.8), 0 0 16px rgba(139, 92, 246, 0.5); 
+  transform: scale(1.08); 
+}
+
+input[type="range"].progress-bar::-moz-range-thumb { 
+  width: 18px; 
+  height: 18px; 
+  border-radius: 50%; 
+  background: linear-gradient(145deg, #c4b5fd, #818cf8); 
+  cursor: pointer; 
+  border: none; 
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.8), 0 2px 8px rgba(139, 92, 246, 0.4); 
+}
+
+input[type="range"].progress-bar::-moz-range-thumb:hover { 
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.8), 0 0 16px rgba(139, 92, 246, 0.5); 
+  transform: scale(1.08); 
+}
+
+/* ========== Toast 提示 ========== */
+.toast { 
+  position: fixed; 
+  top: 28px; 
+  left: 50%; 
+  transform: translateX(-50%) translateY(-100px); 
+  padding: 14px 26px; 
+  border-radius: 16px; 
+  background: rgba(30, 41, 59, 0.92); 
+  backdrop-filter: blur(20px); 
+  -webkit-backdrop-filter: blur(20px); 
+  border: 1px solid rgba(255,255,255,0.1); 
+  color: #f1f5f9; 
+  font-size: 14px; 
+  font-weight: 500; 
+  letter-spacing: 0.01em; 
+  z-index: 9999; 
+  opacity: 0; 
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease; 
+  box-shadow: 0 20px 50px -12px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05); 
+}
+
+.toast.show { 
+  transform: translateX(-50%) translateY(0); 
+  opacity: 1; 
+}
+
+/* ========== 按钮样式 ========== */
+.btn-soft { 
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-soft:hover { transform: translateY(-1px); }
+.btn-soft:active { transform: translateY(0); }
+
+/* 列表区域按钮 */
+.track-list-column .btn-soft {
+  background: transparent !important;
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 6px;
+  color: rgba(255,255,255,0.85);
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.track-list-column .btn-soft:hover {
+  border-color: rgba(255,255,255,0.8);
+  color: #fff;
+}
+
+/* 歌曲项 */
+.track-item { 
+  transition: color 0.2s ease;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+
+#track-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+#track-list li {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+
+/* 分隔线 */
+.track-list-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  margin-top: 18px;
+  margin-bottom: 18px;
+}
+
+/* ========== 复选框样式 ========== */
+.batch-check {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px !important;
+  height: 16px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.4) !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.batch-check:hover {
+  border-color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.batch-check:checked {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.batch-check:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  color: #1e293b;
+  font-weight: 700;
+}
+
+/* LRC 标签 */
+.lrc-tag {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #39ff14;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(57, 255, 20, 0.6);
+}
+
+.play-btn-premium { 
+  transition: transform 0.2s ease, color 0.2s ease, background 0.2s ease; 
+}
+
+.play-btn-premium:hover { transform: scale(1.05); }
+
+/* 图标按钮样式固定 */
+#btn-like,
+#btn-play,
+#btn-prev,
+#btn-next,
+#btn-shuffle,
+#btn-repeat {
+  line-height: 1;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#btn-like:hover,
+#btn-play:hover,
+#btn-prev:hover,
+#btn-next:hover,
+#btn-shuffle:hover,
+#btn-repeat:hover {
+  background: transparent !important;
+}
